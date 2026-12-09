@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Taking g equal to the group identity puts the identity into the range. Taking α equal to the identity makes the whole range the singleton identity.",
+      "clause": "twisted-image",
+      "conclusion": "The defined set is exactly the paper's ωα(G), which is the set tested for subgroup status on the left side of the equivalence.",
+      "definitions": "Set.range collects exactly the products α(g⁻¹) * g. The automorphism is applied to the inverse and that factor is multiplied on the left.",
+      "dependencies": "The range implements the definition in Section 1, p. 2, using Mathlib group inverse, multiplication, and MulAut.",
+      "hypotheses": "The range requires a group G and an automorphism α. The enclosing proposition supplies finiteness of G and the square-identity hypothesis on α.",
+      "nonvacuity": "The range always contains the identity, and inversion on the cyclic group of order four gives a range of size two.",
+      "quantifiers": "For each automorphism under consideration, the parameter g ranges over every element of the ambient group G.",
+      "scope_and_credit": "Khaefi and Seiedali give the definition on p. 2 and use this same set in the first closing Problem on p. 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity automorphism is included by the square-identity equation. The trivial group is also included and has the trivial subgroup as witness.",
+      "clause": "subgroup-property",
+      "conclusion": "For every admissible α, the group structure of a subgroup restricts to exactly the elements of ωα(G), as expressed by equality of carriers.",
+      "definitions": "MulAut G is the group of multiplicative automorphisms of G. Function.Involutive α means α(α(g)) = g for every g. The coercion of W to Set G is its carrier.",
+      "dependencies": "The first Problem on p. 12 names the subgroup property. Section 1, p. 2, supplies the exact involutory condition, and Mathlib supplies subgroup carriers.",
+      "hypotheses": "G has a group structure and a Finite instance. The only condition on a tested automorphism beyond being multiplicative and invertible is that its square is the identity.",
+      "nonvacuity": "The identity automorphism exists in every tested group. Cyclic groups also give examples with nonidentity automorphisms satisfying the hypothesis, such as inversion on the cyclic group of order four.",
+      "quantifiers": "For each finite group G and each square-identity automorphism α, there is a subgroup W of that same G whose carrier is the twisted image. W can depend on α.",
+      "scope_and_credit": "This is the finite-group property asked for by Khaefi and Seiedali in the first closing Problem. The second closing Problem concerns regular subgroups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial normal closure satisfies pairwise commutation. The case where the normal closure equals G is included and then requires G to be abelian.",
+      "clause": "abelian-normal-closure",
+      "conclusion": "The first conjunct of normalizerTest says x * y = y * x for all x and y in N, which is exactly the assertion that N is abelian.",
+      "definitions": "Subgroup.normalClosure of the twisted image is the least normal subgroup of G containing it, and abelianness is pairwise commutation in that subgroup.",
+      "dependencies": "Mathlib supplies Subgroup.normalClosure. The fixed TrureTuring theorem gives the commutation conjunct alongside the normalizer-witness conjunct.",
+      "hypotheses": "The normal closure is formed in the ambient G from the same image as the subgroup property. The enclosing criterion is tested with the square-identity hypothesis.",
+      "nonvacuity": "With inversion on the cyclic group of order four, the closure is the subgroup of squares of order two and the commutation assertion applies to that subgroup.",
+      "quantifiers": "The definition binds a separate normal closure N for each α. For that N, the commutation assertion quantifies over every pair x and y in N.",
+      "scope_and_credit": "The commutation condition belongs to the frozen normalizer characterization. TrureTuring proves this condition as part of its answer to the authors' first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If N has no index-two subgroups, this quantified conjunct holds without a witness. For K trivial the ambient normalizer is all of G.",
+      "clause": "index-two-witness",
+      "conclusion": "The chosen h normalizes K and its product α(h)h⁻¹ lies outside K. The order of this product agrees with the frozen witness condition.",
+      "definitions": "K.relIndex N with K ≤ N is [N:K]. Subgroup.normalizer (K : Set G) is N_G(K), the subgroup of elements of G that conjugate K to itself.",
+      "dependencies": "GroupTheory.Index supplies the relative index. The witness at lines 517–518 of the fixed TrureTuring source is identical to the Lean target's witness.",
+      "hypotheses": "The witness is required exactly for the subgroups K of G contained in the same closure N and of index two inside N.",
+      "nonvacuity": "For inversion on a cyclic group of order four, N is the order-two subgroup of squares and K can be trivial. A generator h witnesses α(h)h⁻¹ = h⁻² outside K.",
+      "quantifiers": "For each α and every K ≤ N with relative index two, there exists an h in the ambient normalizer of K. The witness can depend on both α and K.",
+      "scope_and_credit": "The index-two normalizer test is TrureTuring's criterion in the frozen characterization of the property asked for by Khaefi and Seiedali.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence includes the identity automorphism and all finite group orders, including one. With α equal to the identity, the image and the closure are both trivial.",
+      "clause": "characterization",
+      "conclusion": "The forward implication gives the two criterion conditions for each α from its subgroup property. The reverse implication obtains a subgroup carrier for each α from the corresponding conditions.",
+      "definitions": "The left side uses existence of a subgroup carrier equal to the twisted image. The right side uses the conjunction of commutation and the normalizer-witness test.",
+      "dependencies": "The fixed TrureTuring declaration supplies both directions for one α. Applying the corresponding implication to each α yields each direction of the outer equivalence.",
+      "hypotheses": "Both directions use the same finite group and the same square-identity requirement on each chosen automorphism. The right-hand test uses the normal closure attached to that automorphism.",
+      "nonvacuity": "Every finite group has an identity automorphism in the quantified domain. The cyclic group of order four also has inversion, whose image, normal closure, and index-two witness satisfy the stated tests.",
+      "quantifiers": "For each finite G, the iff relates two universal statements. Each side ranges over precisely the automorphisms whose square is the identity.",
+      "scope_and_credit": "The authors posed the first closing Problem. The fixed TrureTuring proof establishes the normalizer characterization, and the frozen target expresses it for the universal finite-group property.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b562c875cdd42788909dd2bd9f1f29bf3d064609ca9c3e97d7148708378aea71",
+  "repository": "lean4human/L4H-20261209-092702-BB0F-KhaefiSeiedaliTwistedImageSubgroupCriterion",
+  "reviewer_operation": "site-review-BdiI7tA-GgN7x8unfpzDQ5-7e1qhUA6anqUUlneR94c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript restates the first Problem on p. 12 and the definition and square-identity hypothesis from p. 2. The Lean range has value α(g⁻¹)g for each g, and existence of an equal subgroup carrier is quantified over every square-identity automorphism of each finite group. The characterization uses the normal closure for the same α, requires that every pair of elements of that closure commute, and requires each of its index-two subgroups to have a normalizer witness in the ambient group with α(h)h⁻¹ outside the subgroup. The iff connects both universally quantified properties. Khaefi and Seiedali posed the question. The fixed TrureTuring declaration proves the normalizer criterion. The next Problem on regular subgroups belongs to a separate target.",
+  "source_digest": "7c5e3e294b02b4ae259afbafb6925a91e598e62ef968a483211962c3578f3346",
+  "target_id": "proposition"
+}
