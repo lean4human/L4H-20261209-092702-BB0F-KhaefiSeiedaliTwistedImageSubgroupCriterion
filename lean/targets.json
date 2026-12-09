@@ -24,6 +24,30 @@
           "value": "该判据通过检验生成的正规子群是否为阿贝尔群，以及自同构在相应正规化子商群上的作用，判定一个有限群是否属于所求群类。"
         }
       },
+      "review": {
+        "boundary_cases": "For the identity automorphism the image and its normal closure are trivial. There are then no index-two subgroups of N, and the image is the carrier of the trivial subgroup, including on the trivial ambient group.",
+        "correspondence": {
+          "conclusion": "For every finite G, the subgroup property for all such α is equivalent to satisfying both the abelian normal closure condition and the index-two normalizer condition for all such α.",
+          "correspondence": "The Lean range preserves the order and inverse in α(g⁻¹)g. Equality of the range with a subgroup carrier states the subgroup property. The criterion combines pairwise commutation in Subgroup.normalClosure with K.relIndex N = 2 and a witness in the ambient normalizer. The two universal automorphism assertions are joined by an iff.",
+          "definitions": "The image is the range of g ↦ α(g⁻¹)g. For each α, N is its normal closure in G. Given K ≤ N, [N:K] is its index in N, and N_G(K) consists of the elements of G that conjugate K to itself.",
+          "hypotheses": "G is an arbitrary finite group. Both sides quantify over all automorphisms α of G with α² equal to the identity, including the identity automorphism. The witness obligation assumes K ≤ N and [N:K] = 2.",
+          "reviewer": "site-review-BdiI7tA-GgN7x8unfpzDQ5-7e1qhUA6anqUUlneR94c",
+          "scope": "The paper provides the first closing Problem. The frozen manuscript adds the normalizer criterion proved by the fixed TrureTuring theorem for a single automorphism. The Lean target gives a necessary and sufficient test for the finite-group property. A parametrization by group isomorphism type is outside the frozen theorem. The second closing Problem on regular subgroups is a separate question.",
+          "source_statement": "Khaefi and Seiedali, arXiv:2611.00893v1, Section 4, printed p. 12, first unnumbered Problem after Corollary 4.8. It asks for the finite groups whose twisted images are subgroups for every involutory automorphism. Section 1, printed p. 2, fixes the twisted image and the square-identity convention."
+        },
+        "dependencies": "The Lean statement uses Mathlib group automorphisms, subgroup normal closure, relative index and normalizer. The separate solution invokes twistedImageIsSubgroupIffNormalizerSections at fixed TrureTuring commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "domains": "The outer binder ranges over finite groups G. Automorphisms, the range, subgroups, and normalizer elements live in that ambient group. The index is a natural number and is taken inside the normal closure N.",
+        "evidence": {
+          "audit_sha256": "5a661061e299e85dae320623b1326e8ddf269c80a124efbefa178d0fb33ee21c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b562c875cdd42788909dd2bd9f1f29bf3d064609ca9c3e97d7148708378aea71"
+        },
+        "nonvacuity": "For inversion on a cyclic group of order four, the image and its normal closure have order two. For the trivial subgroup K, a generator h lies in N_G(K), and α(h)h⁻¹ = h⁻² is the nontrivial square outside K.",
+        "preparer": "site-publication-fc40c1264daacb86c259d1094cabe30b0b61b83f",
+        "reviewer": "site-review-BdiI7tA-GgN7x8unfpzDQ5-7e1qhUA6anqUUlneR94c",
+        "source_sha256": "7c5e3e294b02b4ae259afbafb6925a91e598e62ef968a483211962c3578f3346",
+        "target_digest": "fc2a555bc1717a5095ae66d89142d3c3f2838654096a62ceb30093009637cee2"
+      },
       "source": {
         "authors": [
           "Yasamin Khaefi",
@@ -35,7 +59,7 @@
         "revision": "fc40c1264daacb86c259d1094cabe30b0b61b83f",
         "sha256": "7c5e3e294b02b4ae259afbafb6925a91e598e62ef968a483211962c3578f3346"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fc2a555bc1717a5095ae66d89142d3c3f2838654096a62ceb30093009637cee2"
     }
   }
